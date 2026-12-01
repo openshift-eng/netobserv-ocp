@@ -8,9 +8,13 @@ metadata:
     build.appstudio.redhat.com/target_branch: '{{target_branch}}'
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
-    pipelinesascode.tekton.dev/on-cel-expression: event == "pull_request" && target_branch
-      == "main" && (".tekton/***".pathChanged() || "catalogs/Dockerfile".pathChanged() || "auto-generated/catalog/z-stream.yaml".pathChanged())
-  creationTimestamp: null
+    pipelinesascode.tekton.dev/on-cel-expression: |
+      event == "pull_request" && target_branch == "main" && (
+        "catalogs/Dockerfile".pathChanged()
+        || "catalogs/auto-generated/catalog/z-stream.yaml".pathChanged()
+        || ".tekton/pipeline-ref.yaml".pathChanged()
+        || ".tekton/catalog-zstream-pull-request.yaml".pathChanged()
+      )
   labels:
     appstudio.openshift.io/application: catalog-zstream
     appstudio.openshift.io/component: catalog-zstream
@@ -26,11 +30,13 @@ spec:
   - name: output-image
     value: quay.io/redhat-user-workloads/ocp-network-observab-tenant/catalog-zstream:on-pr-{{revision}}
   - name: build-args-file
-    value: templates/z-stream.Dockerfile-args
+    value: catalogs/templates/z-stream.Dockerfile-args
   - name: image-expires-after
     value: 5d
   - name: dockerfile
     value: Dockerfile
+  - name: path-context
+    value: catalogs
   - name: opm-image
     value: brew.registry.redhat.io/rh-osbs/openshift-ose-operator-registry-rhel9:v4.18
   - name: index-file
