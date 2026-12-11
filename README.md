@@ -12,6 +12,7 @@ The [NetObserv github org](https://github.com/netobserv/), upstream, is vendor n
 - [scripts](./scripts/), various scripts, in particular:
   - [downstream sync scripts](./scripts/sync-ds/): for synchronizing upstream and downstream product.
   - [TLS scanner](./scripts/tls-scanner/): TLS endpoints inspection.
+- [must-gather](./must-gather/): extension to collect NetObserv related data with OpenShift must-gather.
 
 ## Konflux / Tekton
 
