@@ -1,0 +1,366 @@
+tests:
+  # Trend analysis for cluster resource usage WITHOUT NetObserv installed.
+  # Matches day0 measurements where netobserv_enabled=false (baseline runs).
+  # Detects regressions in cluster baseline over time independent of NetObserv.
+  - name: netobserv-day0-baseline-AWS-{{ workers }}w
+    version_field: "ocp"
+    timestamp: iso_timestamp
+    metadata:
+      benchmark.keyword: netobserv-day0
+      netobserv_enabled: "false"
+      ocp: "{{ version }}"
+      jobType: "{{ jobtype }}"
+      workerNodesCount: {{ workers }}
+    metrics:
+      - name: TotalClusterCPUUsage
+        metric_name: TotalClusterCPUUsage
+        metric_of_interest: value
+        agg:
+          value: cluster_cpu
+          agg_type: avg
+        direction: 1
+        threshold: 10
+
+      - name: TotalClusterMemoryUsage
+        metric_name: TotalClusterMemoryUsage
+        metric_of_interest: value
+        agg:
+          value: cluster_mem
+          agg_type: avg
+        direction: 1
+        threshold: 10
+
+      - name: TotalNetworkBytesOut
+        metric_name: TotalNetworkBytesOut
+        metric_of_interest: value
+        agg:
+          value: network_bytes_out
+          agg_type: avg
+        direction: 1
+        threshold: 20
+
+      - name: TotalNetworkBytesIn
+        metric_name: TotalNetworkBytesIn
+        metric_of_interest: value
+        agg:
+          value: network_bytes_in
+          agg_type: avg
+        direction: 1
+        threshold: 20
+
+      - name: TotalPrometheusCPUUsage
+        metric_name: TotalPrometheusCPUUsage
+        metric_of_interest: value
+        agg:
+          value: prometheus_cpu
+          agg_type: avg
+        direction: 1
+        threshold: 60
+      - name: TotalPrometheusMemoryUsage
+        metric_name: TotalPrometheusMemoryUsage
+        metric_of_interest: value
+        agg:
+          value: prometheus_mem
+          agg_type: avg
+        direction: 1
+        threshold: 60
+
+  # Trend analysis for cluster resource usage WITH NetObserv installed via CNO.
+  # Matches day0 measurements where netobserv_enabled=true.
+  # Detects regressions in the overhead NetObserv adds to the cluster over time.
+  - name: netobserv-day0-with-noo-AWS-{{ workers }}w
+    version_field: "ocp"
+    timestamp: iso_timestamp
+    metadata:
+      benchmark.keyword: netobserv-day0
+      netobserv_enabled: "true"
+      ocp: "{{ version }}"
+      jobType: "{{ jobtype }}"
+      workerNodesCount: {{ workers }}
+    metrics:
+      - name: TotalClusterCPUUsage
+        metric_name: TotalClusterCPUUsage
+        metric_of_interest: value
+        agg:
+          value: cluster_cpu
+          agg_type: avg
+        direction: 1
+        threshold: 10
+
+      - name: TotalClusterMemoryUsage
+        metric_name: TotalClusterMemoryUsage
+        metric_of_interest: value
+        agg:
+          value: cluster_mem
+          agg_type: avg
+        direction: 1
+        threshold: 10
+
+      - name: TotalNetworkBytesOut
+        metric_name: TotalNetworkBytesOut
+        metric_of_interest: value
+        agg:
+          value: network_bytes_out
+          agg_type: avg
+        direction: 1
+        threshold: 20
+
+      - name: TotalNetworkBytesIn
+        metric_name: TotalNetworkBytesIn
+        metric_of_interest: value
+        agg:
+          value: network_bytes_in
+          agg_type: avg
+        direction: 1
+        threshold: 20
+
+      - name: TotalNetObservCPUUsage
+        metric_name: TotalNetObservCPUUsage
+        metric_of_interest: value
+        agg:
+          value: netobserv_cpu
+          agg_type: avg
+        direction: 1
+        threshold: 10
+
+      - name: TotalNetObservMemoryUsage
+        metric_name: TotalNetObservMemoryUsage
+        metric_of_interest: value
+        agg:
+          value: netobserv_mem
+          agg_type: avg
+        direction: 1
+        threshold: 10
+
+      - name: NetObservClusterCPUPercentUtil
+        metric_name: NetObservClusterCPUPercentUtil
+        metric_of_interest: value
+        agg:
+          value: netobserv_cluster_cpu_percent
+          agg_type: avg
+        direction: 1
+        threshold: 5
+
+      - name: NetObservClusterMemPercentUtil
+        metric_name: NetObservClusterMemPercentUtil
+        metric_of_interest: value
+        agg:
+          value: netobserv_cluster_mem_percent
+          agg_type: avg
+        direction: 1
+        threshold: 5
+
+      - name: nFlowsProcessedTotals
+        metric_name: nFlowsProcessedTotals
+        metric_of_interest: value
+        agg:
+          value: flow_count
+          agg_type: max
+        # fail if 10% flows processed in either direction
+        direction: 0
+        threshold: 20
+
+      - name: nFlowsProcessedPerMinuteTotals
+        metric_name: nFlowsProcessedPerMinuteTotals
+        metric_of_interest: value
+        agg:
+          value: flow_per_min_count
+          agg_type: max
+        direction: 0
+        threshold: 20
+
+      - name: nFlowsErroredRatio
+        metric_name: nFlowsErroredRatio
+        metric_of_interest: value
+        agg:
+          value: flow_error_ratio
+          agg_type: avg
+        direction: 1
+        threshold: 5
+      - name: unenrichedPodtrafficPerc
+        metric_name: unenrichedPodtrafficPerc
+        metric_of_interest: value
+        agg:
+          value: unenriched_pod_flows_perc
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: ebpfFlowMap
+        metric_name: ebpfFlowMap
+        metric_of_interest: value
+        agg:
+          value: ebpf_flow_map
+          agg_type: avg
+        direction: 1
+        threshold: 5
+      - name: ebpfDNSMap
+        metric_name: ebpfDNSMap
+        metric_of_interest: value
+        agg:
+          value: ebpf_dns_map
+          agg_type: avg
+        direction: 1
+        threshold: 5
+      - name: ebpPktDropsMap
+        metric_name: ebpPktDropsMap
+        metric_of_interest: value
+        agg:
+          value: ebpf_pkt_drops_map
+          agg_type: avg
+        direction: 1
+        threshold: 5
+      - name: ebpfAddnlMap
+        metric_name: ebpfAddnlMap
+        metric_of_interest: value
+        agg:
+          value: ebpf_addnl_map
+          agg_type: avg
+        direction: 1
+        threshold: 5
+      - name: ebpfXlatMap
+        metric_name: ebpfXlatMap
+        metric_of_interest: value
+        agg:
+          value: ebpf_xlat_map
+          agg_type: avg
+        direction: 1
+        threshold: 5
+
+      - name: fileDescriptorsEBPF
+        metric_name: fileDescriptorsEBPF
+        metric_of_interest: value
+        agg:
+          value: ebpf_file_descriptors
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: ebpfFlowsDroppedRatio
+        metric_name: ebpfFlowsDroppedRatio
+        metric_of_interest: value
+        agg:
+          value: ebpf_flows_drop_ratio
+          agg_type: avg
+        direction: 1
+        threshold: 5
+      - name: rssOperatorTotals
+        metric_name: rssOperatorTotals
+        metric_of_interest: value
+        agg:
+          value: noo_rss
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: rssFLPTotals
+        metric_name: rssFLPTotals
+        metric_of_interest: value
+        agg:
+          value: flp_rss
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: fileDescriptorsFLP
+        metric_name: fileDescriptorsFLP
+        metric_of_interest: value
+        agg:
+          value: flp_file_descriptors
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: rssFLPInformersTotals
+        metric_name: rssFLPInformersTotals
+        metric_of_interest: value
+        agg:
+          value: flp_informers_rss
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: fileDescriptorsFLPInformers
+        metric_name: fileDescriptorsFLPInformers
+        metric_of_interest: value
+        agg:
+          value: flp_informers_file_descriptors
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: workingsetFLPTotals
+        metric_name: workingsetFLPTotals
+        metric_of_interest: value
+        agg:
+          value: flp_ws
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: totalFLPMemoryUsage
+        metric_name: totalFLPMemoryUsage
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: flp_total_mem
+          agg_type: avg
+        direction: 1
+        threshold: 20
+      - name: workingsetFLPInformersTotals
+        metric_name: workingsetFLPInformersTotals
+        metric_of_interest: value
+        agg:
+          value: flp_informers_ws
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: rssEBPFTotals
+        metric_name: rssEBPFTotals
+        metric_of_interest: value
+        agg:
+          value: ebpf_rss
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: workingsetEBPFTotals
+        metric_name: workingsetEBPFTotals
+        metric_of_interest: value
+        agg:
+          value: ebpf_ws
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: totalEBPFMemoryUsage
+        metric_name: totalEBPFMemoryUsage
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: ebpf_total_mem
+          agg_type: avg
+        direction: 1
+        threshold: 20
+      - name: TotalPrometheusCPUUsage
+        metric_name: TotalPrometheusCPUUsage
+        metric_of_interest: value
+        agg:
+          value: prometheus_cpu
+          agg_type: avg
+        direction: 1
+        threshold: 60
+      - name: TotalPrometheusMemoryUsage
+        metric_name: TotalPrometheusMemoryUsage
+        metric_of_interest: value
+        agg:
+          value: prometheus_mem
+          agg_type: avg
+        direction: 1
+        threshold: 60
+      - name: metricsCardinality
+        metric_name: metricsCardinality
+        metric_of_interest: value
+        agg:
+          value: metrics_cardinality
+          agg_type: avg
+        direction: 0
+        threshold: 30
+      - name: flpMetricsCardinality
+        metric_name: flpMetricsCardinality
+        metric_of_interest: value
+        agg:
+          value: flp_metrics_cardinality
+          agg_type: avg
+        direction: 0
+        threshold: 30

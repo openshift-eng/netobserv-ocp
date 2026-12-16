@@ -1,0 +1,363 @@
+# Service deployment specific orion config (without Loki and Kafka metrics)
+tests:
+  - name: netobserv-perf-node-density-heavy-AWS-service-{{ workers }}w
+    metadata:
+      benchmark.keyword: node-density-heavy
+      platform: AWS
+      workerNodesCount: {{ workers }}
+      ocpVersion: "{{ version }}"
+      jobType: "{{ jobtype }}"
+      deployment_model: "{{ deployment_model }}"
+      sampling: 1
+    metrics:
+      - name: nFlowsProcessedTotals
+        metric_name: nFlowsProcessedTotals
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: flow_count
+          agg_type: max
+        # fail if 10% flows processed in either direction
+        direction: 0
+        threshold: 10
+      - name: nFlowsProcessedPerMinuteTotals
+        metric_name: nFlowsProcessedTotals
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: flow_per_min_count
+          agg_type: max
+        direction: 0
+        threshold: 10
+      - name: nWorkloadFlowsProcessedTotals
+        metric_name: nWorkloadFlowsProcessedTotals
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: workload_flows_count
+          agg_type: max
+        direction: 0
+        threshold: 10
+      - name: nWorkloadBytesProcessedPerMinuteNetobserv
+        metric_name: nWorkloadBytesProcessedPerMinuteNetobserv
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: workload_flows_per_min_count
+          agg_type: avg
+        direction: 0
+        threshold: 10
+      - name: nFlowsErroredRatio
+        metric_name: nFlowsErroredRatio
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: flow_error_ratio
+          agg_type: avg
+        direction: 1
+        threshold: 5
+      - name: unenrichedPodtrafficPerc
+        metric_name: unenrichedPodtrafficPerc
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: unenriched_pod_flows_perc
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: ebpfFlowsDroppedRatio
+        metric_name: ebpfFlowsDroppedRatio
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: ebpf_flows_drop_ratio
+          agg_type: avg
+        direction: 1
+        threshold: 5
+      - name: cpuOperatorTotals
+        metric_name: cpuOperatorTotals
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: noo_cpu
+          agg_type: avg
+        direction: 1
+        threshold: 60
+      - name: cpuFLPTotals
+        metric_name: cpuFLPTotals
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: flp_cpu
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: fileDescriptorsFLP
+        metric_name: fileDescriptorsFLP
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: flp_file_descriptors
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: cpuEBPFTotals
+        metric_name: cpuEBPFTotals
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: ebpf_cpu
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: fileDescriptorsEBPF
+        metric_name: fileDescriptorsEBPF
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: ebpf_file_descriptors
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: ebpfFlowMap
+        metric_name: ebpfFlowMap
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: ebpf_flow_map
+          agg_type: avg
+        direction: 1
+        threshold: 5
+      - name: ebpfDNSMap
+        metric_name: ebpfDNSMap
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: ebpf_dns_map
+          agg_type: avg
+        direction: 1
+        threshold: 5
+      - name: ebpPktDropsMap
+        metric_name: ebpPktDropsMap
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: ebpf_pkt_drops_map
+          agg_type: avg
+        direction: 1
+        threshold: 5
+      - name: ebpfAddnlMap
+        metric_name: ebpfAddnlMap
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: ebpf_addnl_map
+          agg_type: avg
+        direction: 1
+        threshold: 5
+      - name: ebpfXlatMap
+        metric_name: ebpfXlatMap
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: ebpf_xlat_map
+          agg_type: avg
+        direction: 1
+        threshold: 5
+      - name: cpuPrometheusTotals
+        metric_name: cpuPrometheusTotals
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: prometheus_cpu
+          agg_type: avg
+        direction: 1
+        threshold: 60
+      - name: rssOperatorTotals
+        metric_name: rssOperatorTotals
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: noo_rss
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: rssFLPTotals
+        metric_name: rssFLPTotals
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: flp_rss
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: workingsetFLPTotals
+        metric_name: workingsetFLPTotals
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: flp_ws
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: totalFLPMemoryUsage
+        metric_name: totalFLPMemoryUsage
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: flp_total_mem
+          agg_type: avg
+        direction: 1
+        threshold: 20
+      - name: rssFLPInformersTotals
+        metric_name: rssFLPInformersTotals
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: flp_informers_rss
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: fileDescriptorsFLPInformers
+        metric_name: fileDescriptorsFLPInformers
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: flp_informers_file_descriptors
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: workingsetFLPInformersTotals
+        metric_name: workingsetFLPInformersTotals
+        metric_of_interest: value
+        agg:
+          value: flp_informers_ws
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: rssEBPFTotals
+        metric_name: rssEBPFTotals
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: ebpf_rss
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: workingsetEBPFTotals
+        metric_name: workingsetEBPFTotals
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: ebpf_ws
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: totalEBPFMemoryUsage
+        metric_name: totalEBPFMemoryUsage
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: ebpf_total_mem
+          agg_type: avg
+        direction: 1
+        threshold: 20
+      - name: rssPrometheusTotals
+        metric_name: rssPrometheusTotals
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: prometheus_rss
+          agg_type: avg
+        direction: 1
+        threshold: 60
+      - name: metricsCardinality
+        metric_name: metricsCardinality
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: metrics_cardinality
+          agg_type: avg
+        direction: 0
+        threshold: 30
+      - name: flpMetricsCardinality
+        metric_name: flpMetricsCardinality
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: flp_metrics_cardinality
+          agg_type: avg
+        direction: 0
+        threshold: 30
+      - name: TotalNetObservCPUUsage
+        metric_name: TotalNetObservCPUUsage
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: netobserv_cpu
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: TotalNetObservRSSUsage
+        metric_name: TotalNetObservRSSUsage
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: netobserv_rss
+          agg_type: avg
+        direction: 1
+        threshold: 10
+      - name: TotalClusterCPUUsage
+        metric_name: TotalClusterCPUUsage
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: cluster_cpu
+          agg_type: avg
+        direction: 1
+        threshold: 60
+      - name: TotalClusterMemoryUsage
+        metric_name: TotalClusterMemoryUsage
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: cluster_mem
+          agg_type: avg
+        direction: 1
+        threshold: 60
+      - name: TotalNetworkBytesOut
+        metric_name: TotalNetworkBytesOut
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: network_bytes_out
+          agg_type: avg
+        direction: 1
+        threshold: 60
+      - name: TotalNetworkBytesIn
+        metric_name: TotalNetworkBytesIn
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: network_bytes_in
+          agg_type: avg
+        direction: 1
+        threshold: 60
+      - name: NetObservClusterCPUPercentUtil
+        metric_name: NetObservClusterCPUPercentUtil
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: netobserv_cluster_cpu_percent_util
+          agg_type: avg
+        direction: 1
+        threshold: 60
+      - name: NetObservClusterMemPercentUtil
+        metric_name: NetObservClusterMemPercentUtil
+        timestamp: iso_timestamp
+        metric_of_interest: value
+        agg:
+          value: netobserv_cluster_mem_percent_util
+          agg_type: avg
+        direction: 1
+        threshold: 60

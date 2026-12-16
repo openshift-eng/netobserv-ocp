@@ -1,0 +1,56 @@
+---
+ack:
+  - uuid: 58a57780-480e-481f-b31d-582fdcc853fc
+    metric: TotalNetObservRSSUsage_avg
+    reason: NETOBSERV-2439
+  - uuid:  58a57780-480e-481f-b31d-582fdcc853fc
+    metric: NetObservClusterMemPercentUtil_avg
+    reason: NETOBSERV-2439
+  - uuid: dd28a89d-9335-4f7e-9d05-6b066b3a558c
+    metric: rssOperatorTotals_avg
+    reason: NETOBSERV-2531
+  - uuid: dc022783-49b2-42a0-8d21-e24f281b343d
+    metric: NetObservClusterMemPercentUtil_avg
+    reason: CD-v2 https://redhat-internal.slack.com/archives/C02939DP5L5/p1769410391939729
+  - uuid: 3adea5e5-e3e3-403b-979a-be7a8dd7a0b7
+    metric: rssFLPTotals_avg
+    reason: Bug NETOBSERV-2597 for NDH
+  - uuid: 15e45d52-4bb6-4c01-9f3e-65ae57ff818f
+    metric: nFlowsProcessedTotals_max
+    reason: NETOBSERV-2606 Positive impact because of cacheActiveTimeout increment
+  - uuid: 15e45d52-4bb6-4c01-9f3e-65ae57ff818f
+    metric: nFlowsProcessedPerMinuteTotals_max
+    reason: NETOBSERV-2606 Positive impact because of cacheActiveTimeout increment
+  - uuid: 15e45d52-4bb6-4c01-9f3e-65ae57ff818f
+    metric: nWorkloadFlowsProcessedTotals_max
+    reason: NETOBSERV-2606 Positive impact because of cacheActiveTimeout increment
+  - uuid: 15e45d52-4bb6-4c01-9f3e-65ae57ff818f
+    metric: lokiRecordsWritten_max
+    reason: NETOBSERV-2606 Positive impact because of cacheActiveTimeout increment
+  - uuid: 15e45d52-4bb6-4c01-9f3e-65ae57ff818f
+    metric: rssEBPFTotals_avg
+    reason: Bug NETOBSERV-2597 for NDH
+  - uuid: 5a16116c-85c8-4d88-a49c-c3cccc556743
+    metric: rssEBPFTotals_avg
+    reason: Bug NETOBSERV-2733 for kafka compression
+  - uuid: 5a16116c-85c8-4d88-a49c-c3cccc556743
+    metric: workingsetEBPFTotals_avg
+    reason: Bug NETOBSERV-2733 for kafka compression
+  - uuid: c244827f-743e-44c9-9214-fea1cff4c00d
+    metric: rssEBPFTotals_avg
+    reason: Bug NETOBSERV-2733 for kafka compression
+  - uuid: 5258d899-142e-4893-85b7-b29847791ff8
+    metric: nFlowsProcessedTotals_max
+    reason: Skipping, close to the 10% limit
+  - uuid: 5258d899-142e-4893-85b7-b29847791ff8
+    metric: nFlowsProcessedPerMinuteTotals_max
+    reason: Skipping, close to the 10% limit
+  - uuid: 38810c48-6827-45ce-9485-410f4e149d57
+    metric: TotalClusterCPUUsage_avg
+    reason: CD-v2;instance type change from m6i.4xlarge to m6a.2xlarge 
+  - uuid: 6e47ef16-ffad-4f25-9146-eebeda13f40c
+    metric: TotalClusterCPUUsage_avg
+    reason: NDH;instance type change from m6i.4xlarge to m6a.2xlarge
+  - uuid: 1f29c278-1e0b-4cd6-8f8d-18335529073b
+    metric: nWorkloadFlowsProcessedTotals_max
+    reason: NDH;switch to OCP 5.0
